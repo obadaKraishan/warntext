@@ -6,6 +6,11 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Removed
+- `.github/dependabot.yml`: Dependabot no longer opens pull requests. Action versions are
+  updated by hand, still pinned to full commit SHAs, and the comment at the top of `ci.yml`
+  says so.
+
 ## [0.2.0] - 2026-11-26
 
 The first version on frozen codebook version 3 (`time` and `location` validated) and the first
