@@ -12,8 +12,8 @@ review. Numbers are from the build of the 2026-11-15 snapshot (section 10).
   alerts. They are not read. OpenFEMA confirmed by email on 16 November 2026 that the fall comes
   from a change in the weather service's messaging policy: it stopped sending non-emergency
   messages to IPAWS-OPEN and limited its IPAWS messages to those meant for Wireless Emergency
-  Alerts. FEMA's IPAWS office (Office of National Continuity Programs), personal communication,
-  9 and 10 December 2026, confirmed the change and its date: since July 2023 the weather service
+  Alerts. FEMA's IPAWS office (Office of National Continuity Programs; personal communication,
+  9 and 10 December 2026) confirmed the change and its date: since July 2023 the weather service
   has passed to IPAWS only the alerts meant for Wireless Emergency Alerts. The change also ended
   the retransmission of weather-service Wireless Emergency Alerts that had been officially
   cancelled; the office calls it an improvement (`sources.md`, section 5).
@@ -717,8 +717,8 @@ local, tribal and territorial authorities are covered by the OpenFEMA terms for 
 federal, state, local, tribal, territorial and unknown-kind senders, wherever the privacy rules
 do not withhold it. The privacy rules are unchanged.
 
-**What FEMA's IPAWS office added.** FEMA's IPAWS office (Office of National Continuity Programs),
-personal communication, 9 and 10 December 2026, added that FEMA considers every alert processed
+**What FEMA's IPAWS office added.** FEMA's IPAWS office (Office of National Continuity Programs;
+personal communication, 9 and 10 December 2026) added that FEMA considers every alert processed
 through IPAWS to have been published by FEMA and to be publicly available (`sources.md`, section
 5). This changes nothing in the text layer: the alerts about people keep their text withheld,
 for privacy, not for want of permission (section 7). The card says both from version 0.2.3.

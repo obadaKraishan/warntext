@@ -84,16 +84,20 @@ def test_0_1_0_carries_no_layer_and_renders_its_published_card_byte_for_byte(tmp
 
 def test_from_0_2_0_the_card_cites_the_ipaws_office_in_limits_and_terms(pack):
     office = (
-        "FEMA's IPAWS office (Office of National Continuity Programs), personal communication, "
-        "9 and 10 December 2026"
+        "FEMA's IPAWS office (Office of National Continuity Programs; personal communication, "
+        "9 and 10 December 2026)"
     )
     card = release.card({**pack["manifest"], "version": "0.2.3"})
     limits = " ".join(card[card.index("## Limits") : card.index("## Removal")].split())
     terms = " ".join(card[card.index("## Terms that users") : card.index("## How to cite")].split())
-    assert f"{office}, confirmed the change and its date: since July 2023" in limits
-    assert "meant for Wireless Emergency Alerts. The change also ended the retransmission" in limits
-    assert "officially cancelled; the office calls it an improvement." in limits
-    assert f"{office}, added that FEMA considers every alert processed through IPAWS" in terms
+    assert " ".join(card.split()).count(office) == 2
+    assert (
+        "meant for Wireless Emergency Alerts. "
+        f"{office} confirmed the change and its date, and added that it also ended the "
+        "retransmission of weather-service Wireless Emergency Alerts that had been officially "
+        "cancelled; the office calls the change an improvement. The weather service's records"
+    ) in limits
+    assert f"{office} added that FEMA considers every alert processed through IPAWS" in terms
     assert "published by FEMA and to be publicly available." in terms
     assert 'the text of alerts about people, for privacy (see "Alerts about people")' in terms
     assert "These are paraphrases; the maintainer keeps the emails." in terms

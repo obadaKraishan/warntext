@@ -576,8 +576,8 @@ PERSON_RULE = (
 )
 #: How the card cites what FEMA's IPAWS office wrote to the maintainer (a dated paraphrase).
 IPAWS_OFFICE = (
-    "FEMA's IPAWS office (Office of National Continuity Programs), personal communication, "
-    "9 and 10 December 2026"
+    "FEMA's IPAWS office (Office of National Continuity Programs; personal communication, "
+    "9 and 10 December 2026)"
 )
 #: The Limits item on the weather service's change (from 0.2.0; a bullet).
 WEATHER_LIMIT = (
@@ -585,10 +585,9 @@ WEATHER_LIMIT = (
     "fall from 33,731 in July 2023 to 769 in August 2023. OpenFEMA confirmed by email on 16 "
     "November 2026 that this comes from a change in the weather service's messaging policy: it "
     "stopped sending non-emergency messages to IPAWS-OPEN and limited its IPAWS messages to "
-    f"those meant for Wireless Emergency Alerts. {IPAWS_OFFICE}, confirmed the change and its "
-    "date: since July 2023 the weather service has passed to IPAWS only the alerts meant for "
-    "Wireless Emergency Alerts. The change also ended the retransmission of weather-service "
-    "Wireless Emergency Alerts that had been officially cancelled; the office calls it an "
+    f"those meant for Wireless Emergency Alerts. {IPAWS_OFFICE} confirmed the change and its "
+    "date, and added that it also ended the retransmission of weather-service Wireless "
+    "Emergency Alerts that had been officially cancelled; the office calls the change an "
     "improvement. The weather service's records per year (server counts on 15 November 2026; "
     "2012 from June, 2026 to 14 November): 2012 79,406; 2013 362,313; 2014 415,315; 2015 "
     "405,190; 2016 406,255; 2017 413,153; 2018 474,885; 2019 537,743; 2020 455,608; 2021 "
@@ -602,7 +601,7 @@ TEXT_TERMS = (
     "include the message text as retrieved from the API and be shared on research repositories, "
     "with credit to FEMA and to the alerting authority, and that messages written by state, "
     "local, tribal and territorial alerting authorities are covered by the OpenFEMA terms for "
-    f"this purpose. {IPAWS_OFFICE}, added that FEMA considers every alert processed through "
+    f"this purpose. {IPAWS_OFFICE} added that FEMA considers every alert processed through "
     "IPAWS to have been published by FEMA and to be publicly available. WarnText still withholds "
     'the text of alerts about people, for privacy (see "Alerts about people"). These are '
     "paraphrases; the maintainer keeps the emails."
