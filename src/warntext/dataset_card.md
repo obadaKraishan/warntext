@@ -159,15 +159,7 @@ to other sources to do so.
 ## Limits
 - **Not an alerting service,** and never complete: the archive holds what FEMA kept.
 {{language_limit}}
-- **The weather service's change.** The National Weather Service's records in FEMA's archive
-  fall from 33,731 in July 2023 to 769 in August 2023. OpenFEMA confirmed by email on 16 November
-  2026 that this comes from a change in the weather service's messaging policy: it stopped sending
-  non-emergency messages to IPAWS-OPEN and limited its IPAWS messages to those meant for Wireless
-  Emergency Alerts. Its records per year (server counts on 15 November 2026; 2012 from June, 2026
-  to 14 November): 2012 79,406; 2013 362,313; 2014 415,315; 2015 405,190; 2016 406,255; 2017
-  413,153; 2018 474,885; 2019 537,743; 2020 455,608; 2021 477,287; 2022 497,060; 2023 261,518;
-  2024 6,366; 2025 5,864; 2026 5,864. WarnText leaves them out, so the change does not touch these
-  tables, but anyone joining the two should know it.
+{{weather_limit}}
 - **The withholding is done by rules, and rules miss cases.** No one reads each text before it
   is released. {{privacy_reading}}
 - **Withheld text is not random:** most of it is about people, but the pattern rule also takes
@@ -205,11 +197,7 @@ FEMA may ask a user to "cease using the data and destroy any copy you may have".
 
 > This product uses the Federal Emergency Management Agency’s OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).
 
-**The message text.** OpenFEMA confirmed by email on 16 November 2026 that the corpus may include
-the message text as retrieved from the API and be shared on research repositories, with credit
-to FEMA and to the alerting authority, and that messages written by state, local, tribal and
-territorial alerting authorities are covered by the OpenFEMA terms for this purpose. This is a
-paraphrase; the maintainer keeps the email.
+{{text_terms}}
 
 **Credit.** Credit FEMA's dataset, and the alerting authority that wrote each message: every text
 row names it in its `credit` column (its name as released and its FEMA ID).

@@ -82,6 +82,36 @@ def test_0_1_0_carries_no_layer_and_renders_its_published_card_byte_for_byte(tmp
         release.version_tuple("0.2.x")
 
 
+def test_from_0_2_0_the_card_cites_the_ipaws_office_in_limits_and_terms(pack):
+    office = (
+        "FEMA's IPAWS office (Office of National Continuity Programs), personal communication, "
+        "9 and 10 December 2026"
+    )
+    card = release.card({**pack["manifest"], "version": "0.2.3"})
+    limits = " ".join(card[card.index("## Limits") : card.index("## Removal")].split())
+    terms = " ".join(card[card.index("## Terms that users") : card.index("## How to cite")].split())
+    assert f"{office}, confirmed the change and its date: since July 2023" in limits
+    assert "meant for Wireless Emergency Alerts. The change also ended the retransmission" in limits
+    assert "officially cancelled; the office calls it an improvement." in limits
+    assert f"{office}, added that FEMA considers every alert processed through IPAWS" in terms
+    assert "published by FEMA and to be publicly available." in terms
+    assert 'the text of alerts about people, for privacy (see "Alerts about people")' in terms
+    assert "These are paraphrases; the maintainer keeps the emails." in terms
+    assert "This is a paraphrase" not in terms
+    # The weather service's counts are those release 0.1.0 published; its card has no office.
+    counts = (
+        "2012 79,406; 2013 362,313; 2014 415,315; 2015 405,190; 2016 406,255; 2017 413,153; "
+        "2018 474,885; 2019 537,743; 2020 455,608; 2021 477,287; 2022 497,060; 2023 261,518; "
+        "2024 6,366; 2025 5,864; 2026 5,864."
+    )
+    v01 = release.card(json.loads((FIXTURE / "manifest.json").read_text()))
+    assert counts in limits and counts in " ".join(v01.split())
+    assert "IPAWS office" not in v01 and "This is a paraphrase" in " ".join(v01.split())
+    # The Kaggle description lifts both sections word for word.
+    meta = json.loads((pack["kaggle"] / "dataset-metadata.json").read_text())
+    assert " ".join(meta["description"].split()).count(office) == 2
+
+
 def test_the_start_here_file_holds_every_message_and_words_only_where_released(pack):
     rows = _rows(pack["dir"] / access.START_HERE)
     header, body = rows[0], rows[1:]
