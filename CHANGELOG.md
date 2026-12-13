@@ -6,6 +6,18 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The dataset card, from the next weekly version, cites FEMA's IPAWS office (Office of National
+  Continuity Programs; personal communication, 9 and 10 December 2026) in two places. In Limits,
+  beside OpenFEMA: the office confirmed the weather service's change and its date, and added
+  that it also ended the retransmission of weather-service Wireless Emergency Alerts that had
+  been officially cancelled. In the terms, that FEMA considers every alert processed through
+  IPAWS published by FEMA and publicly available; the card adds that WarnText still withholds
+  the text of alerts about people, for privacy. Both are dated paraphrases. The Kaggle
+  description lifts both sections as they are. The counts, the data, the rules and the release
+  check are unchanged, and release 0.1.0's manifest still renders its published card byte for
+  byte (a test).
+
 ### Removed
 - `.github/dependabot.yml`: Dependabot no longer opens pull requests. Action versions are
   updated by hand, still pinned to full commit SHAs, and the comment at the top of `ci.yml`

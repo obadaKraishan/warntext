@@ -51,8 +51,11 @@ always be taken down without touching the record.
   - `text_other`: text from state, local, tribal, territorial and unknown-kind senders. OpenFEMA
     confirmed by email on 16 November 2026 that the message text may be shared on research
     repositories with credit to FEMA and to the alerting authority, and that these authorities'
-    messages are covered by the OpenFEMA terms for this purpose (`sources.md`, section 5). The
-    text of the one national authority, the clearinghouse that relays AMBER alerts, is left out
+    messages are covered by the OpenFEMA terms for this purpose (`sources.md`, section 5). FEMA's
+    IPAWS office (Office of National Continuity Programs; personal communication, 9 and 10
+    December 2026) added that FEMA considers every alert processed through IPAWS published by
+    FEMA and publicly available; the text of alerts about people is still withheld, for privacy.
+    The text of the one national authority, the clearinghouse that relays AMBER alerts, is left out
     (11 tests; its real alerts are all withheld or carry no words).
   - Every released text row carries its credit: the alerting authority's FEMA ID (`cog_id`), its
     released name (`organization`; blank where the name was not confirmed) and a `credit` line
@@ -238,8 +241,12 @@ The field list is in `schema.md`, and how each field is derived in `method.md`.
   label is coded as English.
 - The National Weather Service's records in the archive fall from 33,731 in July 2023 to 769 in
   August 2023 and run from 57 to 1,325 a month from 2024 (recounted month by month on
-  2026-11-23); OpenFEMA confirmed that the weather service changed its messaging policy then
-  (method, sections 1 and 23). WarnText leaves those records out.
+  2026-11-23); OpenFEMA confirmed that the weather service changed its messaging policy then,
+  and FEMA's IPAWS office (Office of National Continuity Programs; personal communication, 9 and
+  10 December 2026) confirmed the change and its date: since July 2023 the weather service has
+  passed to IPAWS only the alerts meant for Wireless Emergency Alerts, which also ended the
+  retransmission of its officially cancelled Wireless Emergency Alerts (method, sections 1 and
+  23). WarnText leaves those records out.
 - Sender kinds rest on FEMA's list where an authority is on it, and on names and email domains
   where it is not; 32 real alerts have an unknown kind.
 - The content codes are rules (codebook version 1 in release 0.1.0; version 2 was checked on a

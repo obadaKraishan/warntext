@@ -574,21 +574,90 @@ PERSON_RULE = (
     "field the mirror holds, its versions are handled the same way. Any other request is taken "
     "out of the next version, and earlier versions keep the text."
 )
+#: How the card cites what FEMA's IPAWS office wrote to the maintainer (a dated paraphrase).
+IPAWS_OFFICE = (
+    "FEMA's IPAWS office (Office of National Continuity Programs; personal communication, "
+    "9 and 10 December 2026)"
+)
+#: The Limits item on the weather service's change (from 0.2.0; a bullet).
+WEATHER_LIMIT = (
+    "**The weather service's change.** The National Weather Service's records in FEMA's archive "
+    "fall from 33,731 in July 2023 to 769 in August 2023. OpenFEMA confirmed by email on 16 "
+    "November 2026 that this comes from a change in the weather service's messaging policy: it "
+    "stopped sending non-emergency messages to IPAWS-OPEN and limited its IPAWS messages to "
+    f"those meant for Wireless Emergency Alerts. {IPAWS_OFFICE} confirmed the change and its "
+    "date, and added that it also ended the retransmission of weather-service Wireless "
+    "Emergency Alerts that had been officially cancelled; the office calls the change an "
+    "improvement. The weather service's records per year (server counts on 15 November 2026; "
+    "2012 from June, 2026 to 14 November): 2012 79,406; 2013 362,313; 2014 415,315; 2015 "
+    "405,190; 2016 406,255; 2017 413,153; 2018 474,885; 2019 537,743; 2020 455,608; 2021 "
+    "477,287; 2022 497,060; 2023 261,518; 2024 6,366; 2025 5,864; 2026 5,864. WarnText leaves "
+    "them out, so the change does not touch these tables, but anyone joining the two should "
+    "know it."
+)
+#: The terms' paragraph on the message text (from 0.2.0).
+TEXT_TERMS = (
+    "**The message text.** OpenFEMA confirmed by email on 16 November 2026 that the corpus may "
+    "include the message text as retrieved from the API and be shared on research repositories, "
+    "with credit to FEMA and to the alerting authority, and that messages written by state, "
+    "local, tribal and territorial alerting authorities are covered by the OpenFEMA terms for "
+    f"this purpose. {IPAWS_OFFICE} added that FEMA considers every alert processed through "
+    "IPAWS to have been published by FEMA and to be publicly available. WarnText still withholds "
+    'the text of alerts about people, for privacy (see "Alerts about people"). These are '
+    "paraphrases; the maintainer keeps the emails."
+)
+#: The Limits item on the weather service's change as release 0.1.0 published it.
+WEATHER_LIMIT_V01 = (
+    "- **The weather service's change.** The National Weather Service's records in FEMA's "
+    "archive\n  fall from 33,731 in July 2023 to 769 in August 2023. OpenFEMA confirmed by email "
+    "on 16 November\n  2026 that this comes from a change in the weather service's messaging "
+    "policy: it stopped sending\n  non-emergency messages to IPAWS-OPEN and limited its IPAWS "
+    "messages to those meant for Wireless\n  Emergency Alerts. Its records per year (server counts "
+    "on 15 November 2026; 2012 from June, 2026\n  to 14 November): 2012 79,406; 2013 362,313; 2014 "
+    "415,315; 2015 405,190; 2016 406,255; 2017\n  413,153; 2018 474,885; 2019 537,743; 2020 "
+    "455,608; 2021 477,287; 2022 497,060; 2023 261,518;\n  2024 6,366; 2025 5,864; 2026 5,864. "
+    "WarnText leaves them out, so the change does not touch these\n  tables, but anyone joining "
+    "the two should know it."
+)
+#: The terms' paragraph on the message text as release 0.1.0 published it.
+TEXT_TERMS_V01 = (
+    "**The message text.** OpenFEMA confirmed by email on 16 November 2026 that the corpus may "
+    "include\nthe message text as retrieved from the API and be shared on research repositories, "
+    "with credit\nto FEMA and to the alerting authority, and that messages written by state, "
+    "local, tribal and\nterritorial alerting authorities are covered by the OpenFEMA terms for "
+    "this purpose. This is a\nparaphrase; the maintainer keeps the email."
+)
 
 
-def _wrap(text: str) -> str:
+def _wrap(text: str, bullet: bool = False) -> str:
+    """``text`` filled to 100 columns; with ``bullet``, as a Markdown list item."""
     import textwrap
 
-    return textwrap.fill(text, width=100, break_long_words=False, break_on_hyphens=False)
+    return textwrap.fill(
+        text,
+        width=100,
+        initial_indent="- " if bullet else "",
+        subsequent_indent="  " if bullet else "",
+        break_long_words=False,
+        break_on_hyphens=False,
+    )
 
 
 def series_sections(manifest: Mapping[str, Any]) -> dict[str, str]:
     """The card's parts that depend on the version's series: "Start here" (with the easy-access
-    layer), the paragraph on a removal that concerns a person, and the Updates section. A
-    version before 0.2.0 renders them as release 0.1.0 published them."""
+    layer), the Limits item on the weather service's change, the paragraph on a removal that
+    concerns a person, the terms' paragraph on the message text (both cite FEMA's IPAWS office
+    from 0.2.0), and the Updates section. A version before 0.2.0 renders them as release 0.1.0
+    published them."""
     version = str(manifest["version"])
     if not has_access_layer(version):
-        return {"start_here": "", "removal_rule": "", "updates_section": UPDATES_V01}
+        return {
+            "start_here": "",
+            "weather_limit": WEATHER_LIMIT_V01,
+            "removal_rule": "",
+            "text_terms": TEXT_TERMS_V01,
+            "updates_section": UPDATES_V01,
+        }
     numbers = version_tuple(version)
     this = (
         f"This version, {version}, is a minor release, tagged `v{version}`."
@@ -621,7 +690,9 @@ def series_sections(manifest: Mapping[str, Any]) -> dict[str, str]:
         )
     return {
         "start_here": access.start_here_section(manifest) + "\n\n## What WarnText is\n\n",
+        "weather_limit": _wrap(WEATHER_LIMIT, bullet=True),
         "removal_rule": "\n\n" + _wrap(PERSON_RULE),
+        "text_terms": _wrap(TEXT_TERMS),
         "updates_section": "\n\n".join(_wrap(t) for t in (weekly, *history)),
     }
 
