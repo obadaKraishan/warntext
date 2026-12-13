@@ -268,6 +268,21 @@ and NOTICE say that WarnText is not made, endorsed or checked by FEMA or DHS.
   1 to 3 above on FEMA's side. Point 4 stays WarnText's own choice: OpenFEMA's answer removes a
   question of terms, but the alerts about people name missing children, missing adults and people
   sought by police, and a published corpus keeps the names long after an alert has ended.
+- **What FEMA's IPAWS office added (9 and 10 December 2026).** FEMA's IPAWS office (Customer
+  Support Branch, IPAWS, Office of National Continuity Programs) answered the maintainer on 9 and
+  10 December 2026, in the thread of his questions to OpenFEMA, and on 11 December asked that
+  WarnText cite the office. Cited as "FEMA's IPAWS office (Office of National Continuity
+  Programs), personal communication, 9 and 10 December 2026", it said that:
+  1. since July 2023 the National Weather Service has passed to IPAWS only the alerts meant for
+     Wireless Emergency Alerts; this caused the fall in its records in FEMA's archive (OpenFEMA's
+     point 5 above), and it also ended the retransmission of weather-service Wireless Emergency
+     Alerts that had been officially cancelled, which the office calls an improvement;
+  2. FEMA considers every alert processed through IPAWS to have been published by FEMA and to be
+     publicly available.
+
+  These are paraphrases, not the office's words; the maintainer keeps the emails. Point 2 does
+  not change WarnText's choice on the alerts about people (the fourth point under "What remains
+  unsure"): their text stays withheld for privacy, not for want of permission.
 - **What WarnText does with it.** From version 0.1.0 the text of real alerts and tests from
   federal, state, local, tribal, territorial and unknown-kind authorities is released on Hugging
   Face, wherever the privacy rules do not withhold it, and every text row credits FEMA's dataset

@@ -644,6 +644,7 @@ Each a seeded sample of 60 newly withheld texts; counts only.
 | National Weather Service records left out | 98% of the archive's records | card (release 0.1.0), What it is not | 2026-11-23 |
 | The weather service's fall, July to August 2023 | 33,731 to 769 | card (release 0.1.0), Limits; docs/method.md section 1; docs/data-card.md, Known limits | 2026-11-15 |
 | OpenFEMA's email on the cause (a change in the weather service's messaging policy) | 16 November 2026 | card (release 0.1.0), Limits; docs/method.md section 1 | 2026-11-23 |
+| FEMA's IPAWS office (Office of National Continuity Programs), personal communication: since July 2023 the weather service passes to IPAWS only the alerts meant for Wireless Emergency Alerts, which also ended the retransmission of its officially cancelled ones; FEMA considers every alert processed through IPAWS published by FEMA and publicly available (the text of alerts about people stays withheld, for privacy) | 9 and 10 December 2026 | card (from version 0.2.3), Limits and Terms that users must follow; docs/method.md sections 1 and 18; docs/sources.md section 5 | 2026-12-13 |
 | Language check in release 0.1.0 | finds Spanish only | card (release 0.1.0), Limits | 2026-11-23 |
 | Units not coded at the first build | 13,115: 12,818 Spanish blocks and 297 English-labeled texts written in Spanish | docs/method.md section 12 | 2026-11-15 |
 | Sheet 2's text not in English (coded in version 2's tables and in release 0.1.0) | one of its 100 texts; 99 rows scored | docs/method.md section 17 | by 2026-11-17 |
